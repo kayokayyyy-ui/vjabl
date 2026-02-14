@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background: rosybrown;
+    }
+
+    /* Center ONLY the password screen */
+    #password-wrapper {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #password-screen {
+      text-align: center;
+    }
+    #secret {
+     min-height: 100vh;
+    background: pink;
+    padding: 10px;
+    font-family: "Comic Sans MS", sans-serif;
+}
+#gallery {
+  display: flex;
+  gap: 20px;       /* space between images */
+  flex-wrap: wrap;  /* wrap to next line if screen is small */
+}
+
+.gallery-pic {
+  width: 200px;        /* thumbnail size */
+  height: 200px;
+  object-fit: cover;   /* crops images nicely instead of stretching */
+  border-radius: 15px; /* rounded corners */
+  cursor: pointer;     /* shows it's clickable */
+  transition: transform 0.3s; /* smooth hover effect */
+}
+
+.gallery-pic:hover {
+  transform: scale(1.1); /* slightly zoom on hover */
+}
+#message-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6); /* semi-transparent black */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+#modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 500px;       /* max width */
+  max-height: 70vh;       /* max height, so it won't overflow screen */
+  overflow-y: auto;       /* adds vertical scroll if content is too long */
+  text-align: center;
+  position: relative;
+}
+  </style>
+</head>
+<body>
+
+  <!-- PASSWORD SECTION (CENTERED) -->
+  <div id="password-wrapper">
+    <div id="password-screen">
+      <h1>Enter Password</h1>
+      <input type="password" id="password-input" placeholder="hint: daughter name" />
+      <button onclick="checkPassword()">unlock</button>
+      <p id="error"></p>
+    </div>
+  </div>
+
+  <!-- SECRET SECTION (TOP LEFT) -->
+  <div id="secret" style="display: none;">
+    <h1>click on them 🥰</h1>
+     <!-- PHOTO GRID -->
+  <div id="gallery">
+    <img src="images/shoes.jpg" alt="Pic 1" class="gallery-pic">
+    <img src="images/firstd.jpg" alt="Pic 2" class="gallery-pic">
+    <img src="images/firstrrgh.jpg" alt="Pic 3" class="gallery-pic">
+    <img src="images/secondpizza.jpg" alt="Pic 4" class="gallery-pic">
+    <img src="images/secondmirror.jpg" alt="Pic 5" class="gallery-pic">
+    <img src="images/third.jpg" alt="Pic 6" class="gallery-pic">
+    <img src="images/hocotie.jpg" alt="Pic 7" class="gallery-pic">
+    <img src="images/hocobridge.jpg" alt="Pic 8" class="gallery-pic">
+    <img src="images/hocomog.jpg" alt="Pic 9" class="gallery-pic">
+    <img src="images/sgla.jpg" alt="Pic 10" class="gallery-pic">
+    <img src="images/movieshoes.jpg" alt="Pic 11" class="gallery-pic">
+    <img src="images/realsmile.jpg" alt="Pic 12" class="gallery-pic">
+    <img src="images/chinhold.jpg" alt="Pic 13" class="gallery-pic">
+    <img src="images/discidiot.jpg" alt="Pic 14" class="gallery-pic">
+    <img src="images/yesitwas.jpg" alt="Pic 15" class="gallery-pic">
+  </div>
+<!-- MESSAGE MODAL -->
+<div id="message-modal" style="display: none;">
+  <div id="modal-content">
+    <span id="close-modal">&times;</span>
+    <p id="modal-text"></p>
+  </div>
+</div>
+  <script>
+    function checkPassword() {
+      const correctPassword = "noor";
+      const input = document.getElementById("password-input").value;
+      const error = document.getElementById("error");
+
+      if (input === correctPassword) {
+        document.getElementById("password-wrapper").style.display = "none";
+        document.getElementById("secret").style.display = "block";
+      } else {
+        error.textContent = "Password Incorrect";
+      }
+    }
+  </script>
+<script>
+  const messages = {
+    "pic1": "remember our first date where you made sure to match shoes with me? i was super nervous. maybe not as much as you were, though. i was also WAYY better at hiding it.",
+    "pic2": "we were so cute omg. also ur side profile looks so good here.",
+    "pic3": "this picture is so freaking cute to me like u dont understand. i look at it all the time.",
+    "pic4": "am i aesthetic or am i aesthetic likeeeee",
+    "pic5": "look at you getting less awkward by the day. also this was our first kiss heheheh. im so lucky to have you <33",
+    "pic6": "i love when u take care of me. u look so annoyed tho what's that all about huh >:( i love you",
+    "pic7": "this picture is so fairytale like do u see it. ur my prince frfr. knight in shining armor or whatever",
+    "pic8": "u never fail to make me laugh. it's the first thing i loved about you and it's something i always will <333",
+    "pic9": "u cant tell me i wasn't mogging okay. i make this face whenever someone says mog but like apparently it's not mogging at all. u da real mog tho ngl",
+    "pic10": "i remember u told me i look good in these but have u seen urself. i already can't choose between glasses or no glasses and you had to give me a third option huh",
+    "pic11": "this date was so comfy. ur so comfy. ",
+    "pic12": "u always bring out my real smile. i'm not really posing for this picture, it's part of why i loved this date sm. you really put in so much effort for me and i was so happy. every second spent with you makes me so happy baby",
+    "pic13": "like do u see how happy i am. u also look delish i love this outfit on you but you alr know that don't you",
+    "pic14": "does this give u ptsd hehehehhehh. arent u so grateful im crazy and don't let you get away from me",
+    "pic15": "we really are made for eachother huh. happy valentines day my love"
+  };
+
+  const modal = document.getElementById("message-modal");
+  const modalText = document.getElementById("modal-text");
+  const closeModal = document.getElementById("close-modal");
+
+  // Click each gallery pic
+  document.querySelectorAll(".gallery-pic").forEach(pic => {
+    pic.addEventListener("click", () => {
+      const id = pic.getAttribute("alt").toLowerCase().replace(" ", ""); // pic1, pic2...
+      modalText.textContent = messages[id];
+      modal.style.display = "flex";
+    });
+  });
+
+  // Close modal
+  closeModal.addEventListener("click", () => {
+    modal.style.display = "none";
+  });
+
+  // Close modal if click outside content
+  window.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.style.display = "none";
+    }
+  });
+</script>
+
+</body>
+</html>
